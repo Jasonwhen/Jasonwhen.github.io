@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{--navy:#111b2f;--ink:#18263a;--muted:#43556c;--line:#dce5ef;--paper:#f4f7fb;--green:#14644f;--mint:#93edd1;--blue:#244e88;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#20549a;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #2180cf;outline-offset:4px}
+.wrap{width:min(70rem,calc(100% - 3rem));margin-inline:auto}
+.skip{position:fixed;z-index:3;top:.5rem;left:1rem;transform:translateY(-220%);background:white;padding:.5rem .8rem}.skip:focus{transform:none}
+.top{background:#0c1526;color:white;border-bottom:1px solid #34455e}.top .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem;padding-block:1rem}
+.top a{color:#e6effe}.brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:720;text-decoration:none}.mark{display:grid;place-items:center;width:2.05rem;height:2.05rem;background:var(--mint);color:var(--navy);border-radius:.4rem;font-size:.8rem}
+.hero{background:linear-gradient(115deg,#111b2f,#1b3457);color:white;padding-block:clamp(2.4rem,8vw,5rem)}
+.kicker{color:var(--green);font:700 .79rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .65rem}.hero .kicker{color:var(--mint)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.04em;margin:0}h1{font-size:clamp(2.25rem,6.8vw,4.45rem);max-width:17ch}h2{font-size:clamp(1.7rem,4vw,2.65rem)}h3{font-size:1.23rem}
+.hero .lede{max-width:48rem;color:#dbe8fa;font-size:clamp(1rem,2vw,1.18rem);margin:1rem 0 0}
+.hero-meta{color:#c1d4ef;margin:1rem 0 1.25rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem}.button{display:inline-block;padding:.58rem .82rem;border:1px solid var(--line);border-radius:.55rem;font-weight:680;text-decoration:none}.hero .button{color:white;border-color:#526c8c}.hero .primary{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:0;padding:1.05rem 0;list-style:none}.metrics li{background:white;border:1px solid var(--line);padding:1rem;border-radius:.65rem;color:var(--muted)}.metrics strong{display:block;color:var(--navy);font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;letter-spacing:-.045em}
+.sections{display:grid;gap:clamp(1.75rem,5vw,3.4rem);padding-block:1.1rem 3rem}
+.sections p{margin:.75rem 0}.sections .desc{max-width:53rem;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.panel{background:white;border:1px solid var(--line);border-radius:.85rem;padding:clamp(1rem,2.7vw,1.55rem)}.panel p:last-child{margin-bottom:0}
+.visuals{margin-top:.85rem}.artifact{margin:0;background:white;border:1px solid var(--line);border-radius:.85rem;overflow:hidden}.artifact img{display:block;width:100%;height:auto}.artifact a{display:block}.artifact figcaption{padding:.8rem 1rem;color:var(--muted);border-top:1px solid var(--line)}.artifact b{color:var(--ink)}
+.note{background:#e6f4ef;border-left:4px solid #2e846e;padding:.8rem 1rem;border-radius:.35rem;color:#173d34}.note p{margin:.25rem 0}
+table{width:100%;border-collapse:collapse;background:white;margin:.8rem 0 0;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:680;padding:0 0 .5rem}th,td{padding:.72rem .68rem;border-bottom:1px solid var(--line);text-align:left}th{background:#e9f0f9}.artifact+table{margin-top:1rem}.evidence{color:var(--muted);font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:1rem 0}.steps li{padding:.8rem;background:#e9f1fa;border-radius:.65rem}.steps strong{display:block;color:#203d64}
+.deliverables ul{padding-left:1.2rem}.deliverables li+li{margin-top:.45rem}.foot{background:var(--navy);color:#dfebfd;padding:1rem 0}.foot a{color:var(--mint)}
+@media(max-width:43rem){.grid,.steps{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}.metrics li{padding:.56rem;font-size:.81rem}.metrics strong{font-size:clamp(1rem,5.5vw,1.55rem)}}
+@media(max-width:25rem){.metrics{grid-template-columns:1fr}.metrics li{padding:.65rem}.metrics strong{font-size:1.25rem}}
+@media print{.top,.foot,.actions,.skip{display:none}.hero{padding:1rem 0;background:white;color:black}.hero .lede,.hero-meta,.hero .kicker{color:black}body{background:white}.artifact,.panel,table{break-inside:avoid}}

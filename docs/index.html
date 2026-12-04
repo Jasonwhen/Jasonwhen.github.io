@@ -60,6 +60,9 @@
     .tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:1.05rem 0 0;padding:0}
     .tags li{padding:.17rem .58rem;border-radius:999px;background:#edf2f9;color:#324662;font-size:.88rem;font-weight:620}
     .project-link{display:inline-block;margin-top:.95rem;font-weight:670}
+    .card-preview{display:block;width:100%;margin:.8rem 0 .25rem;border:1px solid var(--line);border-radius:.65rem;overflow:hidden;background:#f3f6fa}
+    .card-preview img{display:block;width:100%;height:clamp(9rem,20vw,13rem);object-fit:contain;background:white}
+    .card-preview:hover{border-color:#7193bd}
     .pipeline{margin:0;padding:1.1rem;border-radius:.72rem;background:#e9f3f5;border:1px solid #cde2e5}
     .pipeline figcaption{color:#295563;font-size:.91rem;font-weight:680;margin-bottom:.75rem}
     .pipe-grid{margin:0;padding:0;list-style:none;display:grid;gap:.48rem}
@@ -176,7 +179,8 @@
               <ul class="tags" aria-label="Tools and topics">
                 <li>PySpark</li><li>Dataproc</li><li>GCS</li><li>Spark MLlib</li>
               </ul>
-              <a class="project-link" href="https://github.com/Jasonwhen/qst7-laundering-the-arbitrage-way">View the notebook and project README</a>
+              <a class="card-preview" href="aml-case-study.html"><img src="aml-review-budget.png" alt="Open the AML case study: how the model ranks transactions for review" loading="lazy"></a>
+              <a class="project-link" href="aml-case-study.html">Read the report and view results</a>
             </div>
           </article>
 
@@ -189,7 +193,8 @@
               <ul class="tags" aria-label="Tools and topics">
                 <li>Data cleaning</li><li>Reporting datasets</li><li>Looker Studio</li>
               </ul>
-              <a class="project-link" href="https://github.com/BU-Spark/ds-act-on-mass/tree/fa25-team-a-dev/fa25-team-a">View the BU Spark! team project</a>
+              <a class="card-preview" href="act-on-mass-case-study.html"><img src="civic-representative-votes.png" alt="Open the Act On Mass case study: original representative-votes dashboard" loading="lazy"></a>
+              <a class="project-link" href="act-on-mass-case-study.html">See the dashboard and final report</a>
             </div>
           </article>
         </div>
