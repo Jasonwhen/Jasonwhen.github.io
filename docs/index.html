@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jason Nguyen's portfolio: data engineering, applied analytics, and selected projects.">
+  <meta name="theme-color" content="#111b2f">
+  <title>Jason Nguyen | Data Engineering Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23111b2f'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='%2393edd1'%3EJN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --navy:#111b2f;--navy-deep:#0c1526;--paper:#f7f9fc;--white:#fff;
+      --ink:#172438;--muted:#4e5e73;--line:#dce3ed;--mint:#93edd1;
+      --soft:#e5f7f1;--green:#13664e;--blue:#2250a0;
+      --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+      color-scheme:light
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--sans)}
+    html{scroll-behavior:smooth}
+    a{color:var(--blue);text-underline-offset:.23em}
+    a:hover{text-decoration-thickness:.13em}
+    a:focus-visible{outline:3px solid #2873d6;outline-offset:4px}
+    [hidden]{display:none!important}
+    .wrap{width:min(72rem,calc(100% - 3.5rem));margin-inline:auto}
+    .skip{position:fixed;top:.75rem;left:1rem;padding:.5rem 1rem;z-index:2;color:var(--ink);background:white;transform:translateY(-200%)}
+    .skip:focus{transform:translateY(0)}
+    .masthead{background:var(--navy-deep);color:var(--white);border-bottom:1px solid #33425b}
+    .mast-inner{min-height:4.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.7rem}
+    .brand{display:inline-flex;align-items:center;gap:.75rem;font-weight:730;letter-spacing:-.02em;color:white;text-decoration:none}
+    .mark{display:grid;place-items:center;width:2.2rem;height:2.2rem;color:var(--navy-deep);background:var(--mint);border-radius:.45rem;font:700 .92rem/1 var(--mono)}
+    nav{display:flex;flex-wrap:wrap;gap:.4rem 1.35rem}
+    nav a{font-size:.92rem;font-weight:640;color:#dfebfb;text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .hero{background:linear-gradient(115deg,var(--navy) 20%,#152845 100%);color:white;padding-block:clamp(3.5rem,8vw,6.1rem)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(15rem,.7fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+    .eyebrow{margin:0 0 .6rem;color:var(--green);font:670 .86rem/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+    .hero .eyebrow{color:var(--mint)}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    h1{margin:0;font-size:clamp(3rem,8.8vw,6.1rem);line-height:.96;letter-spacing:-.069em;font-weight:770}
+    .hero-role{display:block;margin:1.1rem 0 0;color:#cfe1fa;font-size:clamp(1.13rem,3vw,1.45rem);letter-spacing:-.022em;font-weight:650}
+    .hero p.lede{max-width:33rem;margin:1.05rem 0 1.6rem;font-size:1.11rem;color:#dae5f6}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+    .button{display:inline-block;padding:.6rem .9rem;border:1px solid #3d5274;border-radius:.52rem;color:white;font-weight:680;text-decoration:none}
+    .button:hover{background:#233d60}
+    .button-primary{background:var(--mint);color:var(--navy-deep);border-color:var(--mint)}
+    .button-primary:hover{background:#baf6e4}
+    .hero-note{border-left:2px solid var(--mint);padding-left:1.15rem;margin:0 0 .25rem}
+    .hero-note strong,.hero-note span{display:block}
+    .hero-note strong{font-size:1.05rem;color:#fff}
+    .hero-note span{color:#c4d4ec;margin-top:.25rem}
+    .section{padding-block:clamp(2.7rem,7vw,5.4rem)}
+    h2{font-size:clamp(2.03rem,5vw,3rem);line-height:1.08;font-weight:750;letter-spacing:-.055em;margin:0 0 .72rem}
+    h3{font-size:clamp(1.42rem,3.6vw,2rem);line-height:1.12;font-weight:740;letter-spacing:-.037em;margin:0 0 .8rem}
+    .subhead{margin:0 0 1.85rem;color:var(--muted);max-width:43rem}
+    .feature,.card{background:var(--white);border:1px solid var(--line);border-radius:1rem}
+    .feature{border-top:4px solid var(--green);padding:clamp(1.15rem,4vw,2.4rem);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.15rem,5vw,3.25rem);align-items:center}
+    .feature p:not(.eyebrow),.card p:not(.eyebrow){color:var(--muted);margin:.65rem 0}
+    .tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:1.05rem 0 0;padding:0}
+    .tags li{padding:.17rem .58rem;border-radius:999px;background:#edf2f9;color:#324662;font-size:.88rem;font-weight:620}
+    .project-link{display:inline-block;margin-top:.95rem;font-weight:670}
+    .pipeline{margin:0;padding:1.1rem;border-radius:.72rem;background:#e9f3f5;border:1px solid #cde2e5}
+    .pipeline figcaption{color:#295563;font-size:.91rem;font-weight:680;margin-bottom:.75rem}
+    .pipe-grid{margin:0;padding:0;list-style:none;display:grid;gap:.48rem}
+    .pipe-grid li{display:flex;flex-wrap:wrap;gap:.05rem .6rem;align-items:baseline;background:white;padding:.51rem .7rem;border:1px solid #d6e7e8;border-radius:.45rem}
+    .pipe-grid b{color:#195b4c;font-size:.91rem}
+    .pipe-grid span{font-size:.91rem;color:#384f61}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+    .card{padding:clamp(1.1rem,3.3vw,1.7rem);display:flex;flex-direction:column;align-items:flex-start}
+    .card-details{margin-top:auto;width:100%}
+    .evidence{margin:1rem 0 .15rem;border-left:3px solid #79bda9;padding:.2rem 0 .2rem .8rem}
+    .evidence strong{color:var(--ink)}
+    .card p.evidence{font-size:.93rem}
+    .more{display:flex;align-items:baseline;justify-content:space-between;gap:.55rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:1rem;padding:1rem 0}
+    .more strong{font-weight:720}
+    .more span{color:var(--muted)}
+    .case-studies{padding-top:0}
+    .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .case-panel{padding:clamp(1.15rem,4vw,2rem);border:1px solid var(--line);border-radius:1rem;background:var(--white)}
+    .case-panel p{margin:.65rem 0;color:var(--muted)}
+    .case-panel .eyebrow{color:var(--green)}
+    .case-panel ul{padding-left:1.2rem;margin:.55rem 0;color:var(--muted)}
+    .case-panel li+li{margin-top:.45rem}
+    .case-panel strong{color:var(--ink)}
+    .case-panel:target{outline:2px solid var(--green);outline-offset:4px}
+    .about{border-top:1px solid var(--line);background:#edf3fa}
+    .about-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:2rem 4rem}
+    .about-grid p:not(.eyebrow){color:var(--muted);margin:.65rem 0}
+    .about-list{margin:0}
+    .about-list div{padding:.7rem 0;border-bottom:1px solid #d3dfec}
+    .about-list div:first-child{padding-top:0}
+    .about-list dt{font-weight:720}
+    .about-list dd{margin:.15rem 0 0;color:var(--muted)}
+    .footer{padding-block:1.25rem;background:var(--navy-deep);color:#d8e7fc}
+    .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+    .footer a{color:#a8f2db}
+    @media(max-width:48rem){
+      .hero-grid,.feature,.about-grid{grid-template-columns:1fr}
+      .hero-note{margin-top:.2rem;max-width:27rem}
+    }
+    @media(max-width:36rem){
+      .wrap{width:calc(100% - 2.2rem)}
+      .cards,.case-grid{grid-template-columns:1fr}
+      .mast-inner{min-height:4rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">JN</span>Jason Nguyen</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#links">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Data portfolio</p>
+          <h1 id="intro">Jason<br>Nguyen</h1>
+          <span class="hero-role">Data engineering &amp; applied analytics</span>
+          <p class="lede">I build data pipelines, organize data for analysis, and use statistics to check that the results hold up.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#work">Explore projects</a>
+            <a class="button" href="https://github.com/Jasonwhen">GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="Education">
+          <strong>M.S. in Data Science</strong>
+          <span>Boston University · Expected December 2026</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">Pipelines, analysis, and reporting</h2>
+        <p class="subhead">Three projects that show how I structure data, check analytical results, and build something people can use.</p>
+
+        <article class="feature">
+          <div>
+            <p class="eyebrow">Data engineering · Boston University</p>
+            <h3>Health Events ETL</h3>
+            <p>Our team built a pipeline that turns health events into hourly reporting datasets. I worked on derived event features and added checks to verify the database migration.</p>
+            <ul class="tags" aria-label="Tools and topics">
+              <li>Python</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>OpenShift</li>
+            </ul>
+            <a class="project-link" href="#health-events-etl">Read the ETL case study</a>
+          </div>
+          <figure class="pipeline">
+            <figcaption>How the reporting tables are built</figcaption>
+            <ol class="pipe-grid">
+              <li><b>Event records</b><span>Time, location, severity</span></li>
+              <li><b>Hourly facts</b><span>Region, clinic, hospital</span></li>
+              <li><b>Reporting views</b><span>Severity, capacity, escalations</span></li>
+            </ol>
+          </figure>
+        </article>
+
+        <div class="cards">
+          <article class="card">
+            <p class="eyebrow">Distributed analytics · Team project</p>
+            <h3>Laundering the Arbitrage Way</h3>
+            <p>Our team used PySpark to explore nearly 180 million synthetic transactions and test whether currency features improved a model that flags suspicious activity.</p>
+            <p class="evidence"><strong>Test PR AUC:</strong> 0.0187 without currency features and 0.0205 with them. The results apply to the synthetic data.</p>
+            <div class="card-details">
+              <ul class="tags" aria-label="Tools and topics">
+                <li>PySpark</li><li>Dataproc</li><li>GCS</li><li>Spark MLlib</li>
+              </ul>
+              <a class="project-link" href="https://github.com/Jasonwhen/qst7-laundering-the-arbitrage-way">View the notebook and project README</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">Civic data · Boston University Spark!</p>
+            <h3>Act On Mass: House Roll Call Tracker</h3>
+            <p>Our team turned legislative roll-call data into reporting tables and a dashboard that helps people look up legislators’ voting records and missed votes.</p>
+            <p class="evidence"><strong>My contribution:</strong> Research and API coverage checks. The BU Spark! Team A deliverable included a Looker Studio dashboard with legislator search and filters.</p>
+            <div class="card-details">
+              <ul class="tags" aria-label="Tools and topics">
+                <li>Data cleaning</li><li>Reporting datasets</li><li>Looker Studio</li>
+              </ul>
+              <a class="project-link" href="https://github.com/BU-Spark/ds-act-on-mass/tree/fa25-team-a-dev/fa25-team-a">View the BU Spark! team project</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="more">
+          <div><strong>Also:</strong> <span>Deep learning coursework in image classification, mathematical sequence modeling, and diffusion.</span></div>
+          <a href="#deep-learning">Read the deep learning case study</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-studies" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="eyebrow">Project notes</p>
+        <h2 id="case-title">Inside the work</h2>
+        <p class="subhead">A closer look at the decisions behind two of my Boston University projects.</p>
+        <div class="case-grid">
+          <article class="case-panel" id="health-events-etl" tabindex="-1">
+            <p class="eyebrow">Data Engineering at Scale · Team project</p>
+            <h3>Health Events ETL</h3>
+            <p>The project’s goal was to turn raw events into useful regional and facility reports. A single event record describes what happened, where it happened, and when.</p>
+            <ul>
+              <li><strong>Landing and serving:</strong> PostgreSQL held raw events; the workflow transformed and migrated curated data to MySQL for serving.</li>
+              <li><strong>Reporting grain:</strong> Hourly fact tables used one row per location and hour at each of three levels: region, clinic, and hospital. A separate reporting layer summarized severity, capacity, and escalation.</li>
+              <li><strong>My contribution:</strong> I worked on derived event features and migration verification. Those checks let the team verify the data transfer independently of whether the pipeline finished running.</li>
+            </ul>
+          </article>
+          <article class="case-panel" id="deep-learning" tabindex="-1">
+            <p class="eyebrow">Deep Learning · PyTorch coursework</p>
+            <h3>Deep Learning Experiments</h3>
+            <p>Three projects explored how different neural networks are trained and evaluated for classification, sequence prediction, and image generation.</p>
+            <ul>
+              <li><strong>Butterfly image classification:</strong> Trained a convolutional network to distinguish butterfly classes and measured accuracy on a held-out validation set.</li>
+              <li><strong>Mathematical sequences:</strong> Built a decoder-only Transformer to learn next-token prediction on math sequences.</li>
+              <li><strong>Image diffusion:</strong> Used a U-Net and a DDPM scheduler to train a denoising model and generate samples through iterative noise removal.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">Background</p>
+          <h2 id="about-title">About me</h2>
+          <p>I’m completing an M.S. in Data Science at Boston University. I studied statistics and computer science at the University of South Carolina, which shapes how I approach both data systems and the analyses they support.</p>
+        </div>
+        <dl class="about-list">
+          <div><dt>Data engineering</dt><dd>Python, SQL, PySpark, Dataproc, Google Cloud Storage, Parquet</dd></div>
+          <div><dt>Analysis &amp; modeling</dt><dd>pandas, R, scikit-learn, PyTorch</dd></div>
+          <div><dt>Reporting</dt><dd>Looker Studio, Tableau, Jupyter</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="links">
+    <div class="wrap footer-inner">
+      <span>Jason Nguyen</span>
+      <nav aria-label="Professional links">
+        <a href="https://github.com/Jasonwhen">GitHub profile</a>
+      </nav>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+</body>
+</html>
